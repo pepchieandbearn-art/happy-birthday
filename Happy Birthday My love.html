@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Little BE</title>
+    <!-- นำเข้า Google Fonts น่ารักๆ และ FontAwesome สำหรับไอคอน -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- นำเข้าเอฟเฟกต์พลุกระดาษสำเร็จรูป -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --pastel-pink: #FFDFD3;
+            --pastel-yellow: #FFF5C1;
+            --pastel-blue: #D4F0F2;
+            --pastel-purple: #E8D7F5;
+            --text-color: #6C5B7B;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--pastel-pink);
+            color: var(--text-color);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .phone-screen {
+            width: 100vw;
+            height: 100vh;
+            max-width: 450px;
+            position: relative;
+            background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-purple));
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: all 0.5s ease;
+        }
+
+        .page {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        h1, h2 {
+            font-family: 'Fredoka One', cursive;
+            color: #C06C84;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            padding: 0 10px;
+        }
+
+        /* เอฟเฟกต์ปุ่มน่ารักๆ */
+        .btn {
+            background-color: #C06C84;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            font-family: 'Fredoka One', cursive;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(192, 108, 132, 0.3);
+            transition: transform 0.2s, background-color 0.2s;
+            z-index: 10;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* สไตล์กล่องของขวัญดุ๊กดิ๊ก */
+        .gift-box {
+            font-size: 80px;
+            color: #C06C84;
+            cursor: pointer;
+            animation: bounce 1.5s infinite;
+            margin-bottom: 30px;
+        }
+
+        /* รูปภาพโพลารอยด์ */
+        .polaroid-container {
+            width: 85%;
+            background: white;
+            padding: 15px 15px 30px 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            transform: rotate(-3deg);
+            border-radius: 4px;
+            margin-bottom: 25px;
+            animation: floatCard 3s ease-in-out infinite alternate;
+        }
+
+        .polaroid-container img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        .polaroid-caption {
+            font-family: 'Fredoka One', cursive;
+            margin-top: 15px;
+            font-size: 1rem;
+            color: #555;
+        }
+
+        /* หน้าเกมเสี่ยงทาย */
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            position: relative;
+            width: 100%;
+            justify-content: center;
+            height: 60px;
+        }
+
+        #btn-no {
+            position: absolute;
+            background-color: #99B898;
+            box-shadow: 0 5px 15px rgba(153, 184, 152, 0.3);
+        }
+
+        /* สไตล์อิโมจิเค้กขนาดใหญ่ */
+        .big-cake-emoji {
+            font-size: 100px;
+            display: block;
+            margin: 15px auto;
+            animation: scaleUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* แอนิเมชันต่างๆ */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes floatCard {
+            from { transform: rotate(-3deg) translateY(0); }
+            to { transform: rotate(3deg) translateY(-10px); }
+        }
+
+        @keyframes scaleUp {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* เอฟเฟกต์หัวใจลอย */
+        .heart {
+            position: absolute;
+            color: #FF8B94;
+            opacity: 0;
+            bottom: 0;
+            animation: floatHeart 4s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes floatHeart {
+            0% { bottom: -10px; opacity: 0; transform: translateX(0) scale(0.5); }
+            10% { opacity: 0.8; }
+            100% { bottom: 100%; opacity: 0; transform: translateX(50px) scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-screen" id="screen">
+        
+        <!-- กล่องที่ 1: หน้าแรก -->
+        <div class="page active" id="page1">
+            <h1>Hey, My little BE...</h1>
+            <p>A special delivery has arrived just for you.</p>
+            <div class="gift-box" onclick="openBox(1)"><i class="fas fa-gift"></i></div>
+            <button class="btn" onclick="openBox(1)">Tap to Unwrap!</button>
+        </div>
+
+        <!-- กล่องที่ 2: ความทรงจำ -->
+        <div class="page" id="page2">
+            <div class="polaroid-container">
+                <img id="gallery-img" src="" alt="Memories">
+                <div class="polaroid-caption" id="gallery-caption">Once upon a time...</div>
+            </div>
+            <p id="gallery-text">On Friday, 21 June 2002... a tiny angel was born into this world.</p>
+            <button class="btn" onclick="nextPhoto()"><i class="fas fa-heart"></i> Next Box</button>
+        </div>
+
+        <!-- กล่องที่ 3: เกมมัดมือชก -->
+        <div class="page" id="page3">
+            <h2>A Safe Zone Test!</h2>
+            <p>Even though we bicker and argue sometimes, you’ve proved to me every single day how much you love me, and you never ever leave my side.</p>
+            <p style="font-weight: bold; color: #C06C84;">So... do you promise to stay with me forever?</p>
+            <div class="btn-group">
+                <button class="btn" id="btn-yes" onclick="answerYes()">YES! ❤️</button>
+                <button class="btn" id="btn-no" onmouseover="dodgeButton()" onclick="dodgeButton()">NO 😢</button>
+            </div>
+        </div>
+
+        <!-- กล่องที่ 4: จดหมายและเค้กวันเกิด -->
+        <div class="page" id="page4">
+            <h1 style="font-size: 1.8rem;">HAPPY BIRTHDAY,<br>MY LITTLE BE! 🎉</h1>
+            <p style="font-style: italic; color: #C06C84; font-weight: bold;">"On this very day, a special soul was born to make my world complete."</p>
+            <p>Before you came into my life, everything felt a bit gray and lonely. But the moment you stepped in, you turned my whole world into pastel colors. Thank you for being my ultimate safe zone. Thank you for being born, and thank you for being you. I love you more than words can say. ❤️</p>
+            
+            <div id="cake-area" style="margin-top: 15px;">
+                <button class="btn" onclick="revealCake()">Tap to Blow Out Your Candles! 🎂</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ฟังก์ชันแปลงลิงก์ Google Drive ทั่วไปให้เป็น Direct Link เพื่อให้แท็ก img ดึงรูปมาแสดงผลได้โดยตรง
+        function toDirectLink(url) {
+            if (url.includes('drive.google.com')) {
+                var id = '';
+                if (url.includes('/d/')) {
+                    id = url.split('/d/')[1].split('/')[0];
+                } else if (url.includes('id=')) {
+                    id = url.split('id=')[1].split('&')[0];
+                }
+                return 'https://lh3.googleusercontent.com/d/' + id;
+            }
+            return url;
+        }
+
+        // ข้อมูลคลังรูปภาพและคำบรรยาย (กล่องที่ 2) พร้อมลิงก์ Google Drive จริงที่ส่งมา
+        const photos = [
+            {
+                img: toDirectLink('https://drive.google.com/file/d/1p7XLpeTeAcNyP-wN95WRduEMxMYVXEmy/view?usp=drive_link'),
+                caption: 'Friday, 21 June 2002',
+                text: 'Once upon a time... a tiny angel was born into this world.'
+            },
+            {
+                img: toDirectLink('https://drive.google.com/file/d/1ACUNR2c6o5fTUvnB_52rpW_oonH4tWD8/view?usp=sharing'),
+                caption: 'Little BE is growing up!',
+                text: 'Bringing so much light and joy into the world since day one.'
+            },
+            {
+                img: toDirectLink('https://drive.google.com/file/d/1DeKOsc_0MpJbK2VEMDsgEzjXLHFa_9Td/view?usp=drive_link'),
+                caption: 'Pure Innocence ✨',
+                text: 'Every single milestone of yours is a blessing.'
+            },
+            {
+                img: toDirectLink('https://drive.google.com/file/d/1V5unSDA4WdKTdbA7xQi_QC0rmUG056ym/view?usp=drive_link'),
+                caption: 'Today, You Shine Brighter 💖',
+                text: 'And that tiny angel grew up to be the most beautiful and wonderful person in my universe.'
+            },
+            {
+                img: toDirectLink('https://drive.google.com/file/d/1qjyAG6QBNmXb0C5GnW6Kwa58F23gZLiH/view?usp=drive_link'),
+                caption: 'You & Me 🌸',
+                text: 'Before you came into my life, everything felt a bit gray and lonely. But the moment you stepped in, you turned my whole world into beautiful pastel colors. Thank you for being my ultimate safe zone.'
+            }
+        ];
+
+        let currentPhotoIndex = 0;
+
+        // กำหนดรูปแรกตอนโหลดหน้ากล่องความทรงจำ
+        document.getElementById('gallery-img').src = photos[0].img;
+
+        // ฟังก์ชันเปลี่ยนหน้ากล่องของขวัญ
+        function openBox(pageNumber) {
+            if(pageNumber === 1) {
+                // เอฟเฟกต์พลุกระดาษเมื่อเปิดกล่องแรก
+                confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+                
+                // เริ่มปล่อยหัวใจลอย
+                setInterval(createHeart, 400);
+                
+                setTimeout(() => {
+                    navigateToPage(2);
+                }, 800);
+            }
+        }
+
+        function navigateToPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + pageId).classList.add('active');
+        }
+
+        // ฟังก์ชันเลื่อนดูรูปในกล่องความทรงจำ
+        function nextPhoto() {
+            currentPhotoIndex++;
+            if (currentPhotoIndex < photos.length) {
+                // เปลี่ยนข้อมูลรูปภาพ
+                document.getElementById('gallery-img').src = photos[currentPhotoIndex].img;
+                document.getElementById('gallery-caption').innerText = photos[currentPhotoIndex].caption;
+                document.getElementById('gallery-text').innerText = photos[currentPhotoIndex].text;
+                
+                // ยิงพลุเบาๆ ทุกครั้งที่เปลี่ยนรูป
+                confetti({ particleCount: 30, spread: 40, origin: { y: 0.8 } });
+            } else {
+                // ถ้ารูปหมดแล้ว ไปกล่องที่ 3 (หน้าเกม)
+                navigateToPage(3);
+            }
+        }
+
+        // ฟังก์ชันปุ่ม NO วิ่งหนีบนหน้าจอมือถือ
+        function dodgeButton() {
+            const btnNo = document.getElementById('btn-no');
+            const container = document.getElementById('screen');
+            
+            // สุ่มตำแหน่งใหม่ภายในขอบเขตหน้าจอมือถือ
+            const maxX = container.clientWidth - btnNo.clientWidth - 40;
+            const maxY = container.clientHeight - btnNo.clientHeight - 100;
+            
+            const randomX = Math.floor(Math.random() * maxX) + 20;
+            const randomY = Math.floor(Math.random() * maxY) + 50;
+            
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+        }
+
+        // ฟังก์ชันเมื่อกด YES
+        function answerYes() {
+            // ยิงพลุชุดใหญ่ฉลอง
+            var duration = 3 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+              confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 } });
+              confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 } });
+              if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+
+            setTimeout(() => {
+                navigateToPage(4);
+            }, 1000);
+        }
+
+        // ฟังก์ชันเสกเค้กวันเกิดชิ้นสุดท้าย เปลี่ยนจากรูปภาพลิงก์พังเป็น "อีโมจิเค้กอันใหญ่"
+        function revealCake() {
+            confetti({ particleCount: 200, spread: 100 });
+            const cakeArea = document.getElementById('cake-area');
+            cakeArea.innerHTML = `
+                <span class="big-cake-emoji">🎂</span>
+                <h3 style="font-family:'Fredoka One'; color:#C06C84; animation: bounce 1s infinite;">Make a wish, Babe! 🎂✨</h3>
+            `;
+        }
+
+        // ฟังก์ชันสร้างหัวใจลอยพื้นหลัง
+        function createHeart() {
+            const screen = document.getElementById('screen');
+            const heart = document.createElement('i');
+            heart.classList.add('fas', 'fa-heart', 'heart');
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = Math.random() * 15 + 10 + 'px';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            screen.appendChild(heart);
+            
+            setTimeout(() => { heart.remove(); }, 4000);
+        }
+    </script>
+</body>
+</html>
